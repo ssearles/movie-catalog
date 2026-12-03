@@ -169,7 +169,7 @@ function episodeRow(sr, e) {
   let yr = (e.released || '').slice(0,4);
   if (!yr && e.season != null && e.season !== '') {
     const s = String(e.season);
-    if (/^\d{4}$/.test(s)) yr = s;
+    if (/^[0-9]{4}$/.test(s)) yr = s;
   }
   return `<tr class="sub">
     <td style="padding-left:24px">${se2} - ${esc(e.title)}</td><td>${esc(yr)}</td><td><span class="type">Episode</span></td><td>${esc(sr.location || 'Movies_1 / IMDB_movies')}</td><td></td><td></td><td>${esc(e.rating)}</td><td>${ttLink(e.tt)}</td><td class="plot">${posterCell(e.poster)}${esc(e.plot)}</td>
