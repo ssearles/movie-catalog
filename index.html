@@ -17,28 +17,28 @@
   .toolbar select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; background: #fff; table-layout: fixed; min-width: 720px; }
-  /* column widths: 9 compact columns + wide Plot column with poster thumbnail */
-  thead th:nth-child(1), tbody td:nth-child(1) { width: 12%; }   /* Title */
+  /* column widths: Title, Year, Dur, IMDb, Genre, Actors, Rank, Type, Loc, Plot */
+  thead th:nth-child(1), tbody td:nth-child(1) { width: 11%; }   /* Title */
   thead th:nth-child(2), tbody td:nth-child(2) { width: 5%; white-space: nowrap; }    /* Year */
   thead th:nth-child(3), tbody td:nth-child(3) { width: 4%; white-space: nowrap; }    /* Duration */
-  thead th:nth-child(4), tbody td:nth-child(4) { width: 4%; }    /* Type */
-  thead th:nth-child(5), tbody td:nth-child(5) { width: 4%; }    /* Location */
-  thead th:nth-child(6), tbody td:nth-child(6) { width: 5%; }    /* Genre */
-  thead th:nth-child(7), tbody td:nth-child(7) { width: 7%; }    /* Actors */
-  thead th:nth-child(8), tbody td:nth-child(8) { width: 4%; white-space: nowrap; }    /* Rank */
-  thead th:nth-child(9), tbody td:nth-child(9) { width: 5%; white-space: nowrap; }    /* IMDb */
+  thead th:nth-child(4), tbody td:nth-child(4) { width: 6%; white-space: nowrap; }    /* IMDb */
+  thead th:nth-child(5), tbody td:nth-child(5) { width: 5%; }    /* Genre */
+  thead th:nth-child(6), tbody td:nth-child(6) { width: 7%; }    /* Actors */
+  thead th:nth-child(7), tbody td:nth-child(7) { width: 4%; white-space: nowrap; }    /* Rank */
+  thead th:nth-child(8), tbody td:nth-child(8) { width: 4%; }    /* Type */
+  thead th:nth-child(9), tbody td:nth-child(9) { width: 4%; }    /* Loc */
   thead th:nth-child(10), tbody td:nth-child(10) { width: 50%; }  /* Plot */
   thead th { background: #eceef1; cursor: pointer; text-align: left; padding: 6px 8px; font-size: 12px; border-bottom: 2px solid #ccc; user-select: none; white-space: nowrap; overflow: visible; }
   td { padding: 8px 8px; font-size: 14px; border-bottom: 1px solid #eee; vertical-align: top; word-wrap: normal; overflow-wrap: break-word; box-sizing: border-box; }
   thead th { box-sizing: border-box; }
-  tbody td:nth-child(4), tbody td:nth-child(5) { padding-left: 4px; padding-right: 4px; }
+  tbody td:nth-child(8), tbody td:nth-child(9) { padding-left: 4px; padding-right: 4px; }
   tr.movie:hover { background: #f0f6ff; }
   tr.group-row { background: #f7f8fa; cursor: pointer; }
   tr.group-row:hover { background: #eef1f5; }
   tr.sub { background: #fbfcfe; }
   .arrow { display: inline-block; width: 14px; color: #667; }
   .title-link { color: #0645ad; }
-  .tt { font-family: monospace; color: #555; white-space: nowrap; }
+  .tt { font-family: monospace; color: #555; white-space: normal; overflow-wrap: anywhere; }
   a { color: #0645ad; text-decoration: none; }
   a:hover { text-decoration: underline; }
   .plot { color: #444; }
@@ -101,7 +101,7 @@
   </select>
 </div>
 <div class="count" id="count"></div>
-<div class="legend"><b>T</b> M Movie · MF Multi-file · S Series · E Episode &nbsp;|&nbsp; <b>Loc</b> D1 DVD1 · D2 DVD2 · M1 Movies_1 · M2 Movies_2 &nbsp;|&nbsp; <b>G</b> Genre · <b>★</b> Rank · <b>Dur</b> minutes</div>
+<div class="legend"><b>Type</b> M Movie · MF Multi-file · S Series · E Episode &nbsp;|&nbsp; <b>Loc</b> D1 DVD1 · D2 DVD2 · M1 Movies_1 · M2 Movies_2 &nbsp;|&nbsp; <b>Dur</b> minutes</div>
 <div class="table-wrap">
 <table>
   <thead>
@@ -109,12 +109,12 @@
       <th data-k="title">Title</th>
       <th data-k="year">Year</th>
       <th data-k="runtime">Dur</th>
-      <th data-k="type">T</th>
-      <th data-k="location">Loc</th>
-      <th data-k="genre">G</th>
-      <th data-k="actors">Actors</th>
-      <th data-k="rating">★</th>
       <th data-k="tt">IMDb</th>
+      <th data-k="genre">Genre</th>
+      <th data-k="actors">Actors</th>
+      <th data-k="rating">Rank</th>
+      <th data-k="type">Type</th>
+      <th data-k="location">Loc</th>
       <th data-k="plot">Plot</th>
     </tr>
   </thead>
@@ -173,12 +173,12 @@ function movieRow(m) {
     <td>${arrow}<strong>${esc(m.title)}</strong>${cnt}</td>
     <td>${esc(m.year)}</td>
     <td>${esc((m.runtime || '').replace(/\s*min$/i, ''))}</td>
-    <td><span class="type ${isMulti ? 'multifile' : ''}" title="${isMulti ? 'Multi-file' : 'Movie'}">${isMulti ? 'MF' : 'M'}</span></td>
-    <td title="${esc(m.location)}">${locAbbr(m.location)}</td>
+    <td>${ttLink(m.tt)}</td>
     <td>${esc(m.genre)}</td>
     <td>${esc(m.actors)}</td>
     <td>${esc(m.rating)}</td>
-    <td>${ttLink(m.tt)}</td>
+    <td><span class="type ${isMulti ? 'multifile' : ''}" title="${isMulti ? 'Multi-file' : 'Movie'}">${isMulti ? 'MF' : 'M'}</span></td>
+    <td title="${esc(m.location)}">${locAbbr(m.location)}</td>
     <td class="plot">${posterCell(m.poster)}${esc(m.plot)}</td>
   </tr>`;
 }
@@ -191,7 +191,7 @@ function episodeRow(sr, e) {
     if (/^[0-9]{4}$/.test(s)) yr = s;
   }
   return `<tr class="sub">
-    <td style="padding-left:24px">${se2} - ${esc(e.title)}</td><td>${esc(yr)}</td><td></td><td><span class="type" title="Episode">E</span></td><td title="${esc(sr.location || 'Movies_1 / IMDB_movies')}">${locAbbr(sr.location || 'Movies_1 / IMDB_movies')}</td><td></td><td></td><td>${esc(e.rating)}</td><td>${ttLink(e.tt)}</td><td class="plot">${posterCell(e.poster)}${esc(e.plot)}</td>
+    <td style="padding-left:24px">${se2} - ${esc(e.title)}</td><td>${esc(yr)}</td><td></td><td>${ttLink(e.tt)}</td><td></td><td></td><td>${esc(e.rating)}</td><td><span class="type" title="Episode">E</span></td><td title="${esc(sr.location || 'Movies_1 / IMDB_movies')}">${locAbbr(sr.location || 'Movies_1 / IMDB_movies')}</td><td class="plot">${posterCell(e.poster)}${esc(e.plot)}</td>
   </tr>`;
 }
 
@@ -204,12 +204,12 @@ function seriesRow(sr) {
     <td><span class="arrow">${open ? '▼' : '▶'}</span> <span class="title-link">${esc(sr.title)}</span>${cnt}</td>
     <td>${esc(sr.year)}</td>
     <td></td>
-    <td><span class="type series" title="Series">S</span></td>
-    <td title="${esc(sr.location)}">${locAbbr(sr.location)}</td>
+    <td>${ttLink(sr.tt)}</td>
     <td>${esc(sr.genre)}</td>
     <td>${esc(sr.actors)}</td>
     <td></td>
-    <td>${ttLink(sr.tt)}</td>
+    <td><span class="type series" title="Series">S</span></td>
+    <td title="${esc(sr.location)}">${locAbbr(sr.location)}</td>
     <td class="plot">${posterCell(sr.poster)}</td>
   </tr>`;
 }
