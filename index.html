@@ -19,7 +19,7 @@
   table { width: 100%; border-collapse: collapse; background: #fff; table-layout: fixed; min-width: 720px; }
   /* column widths: 9 compact columns + wide Plot column with poster thumbnail */
   thead th:nth-child(1), tbody td:nth-child(1) { width: 14%; }   /* Title */
-  thead th:nth-child(2), tbody td:nth-child(2) { width: 4%; white-space: nowrap; }    /* Year */
+  thead th:nth-child(2), tbody td:nth-child(2) { width: 5%; white-space: nowrap; }    /* Year */
   thead th:nth-child(3), tbody td:nth-child(3) { width: 8%; white-space: nowrap; }    /* Duration */
   thead th:nth-child(4), tbody td:nth-child(4) { width: 5%; }    /* Type */
   thead th:nth-child(5), tbody td:nth-child(5) { width: 7%; }    /* Location */
@@ -27,7 +27,7 @@
   thead th:nth-child(7), tbody td:nth-child(7) { width: 8%; }    /* Actors */
   thead th:nth-child(8), tbody td:nth-child(8) { width: 5%; white-space: nowrap; }    /* Rank */
   thead th:nth-child(9), tbody td:nth-child(9) { width: 6%; white-space: nowrap; }    /* IMDb */
-  thead th:nth-child(10), tbody td:nth-child(10) { width: 37%; }  /* Plot */
+  thead th:nth-child(10), tbody td:nth-child(10) { width: 36%; }  /* Plot */
   thead th { background: #eceef1; cursor: pointer; text-align: left; padding: 6px 8px; font-size: 12px; border-bottom: 2px solid #ccc; user-select: none; white-space: nowrap; overflow: visible; }
   td { padding: 8px 8px; font-size: 14px; border-bottom: 1px solid #eee; vertical-align: top; word-wrap: normal; overflow-wrap: break-word; box-sizing: border-box; }
   thead th { box-sizing: border-box; }
@@ -60,8 +60,6 @@
     .tt { white-space: normal !important; overflow-wrap: anywhere; word-break: break-all; font-size: 11px; }
     /* Type column: allow "Multi-file" badges to wrap instead of bleeding over */
     .type { white-space: normal !important; overflow-wrap: anywhere; word-break: break-word; line-height: 1.2; }
-    thead th:nth-child(3), tbody td:nth-child(3) { white-space: normal !important; }
-    thead th:nth-child(7), tbody td:nth-child(7) { overflow-wrap: anywhere; }
   }
   /* password gate */
   #pw-gate { position: fixed; inset: 0; background: #1f2430; display: flex; align-items: center; justify-content: center; z-index: 9999; }
