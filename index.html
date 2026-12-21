@@ -31,7 +31,7 @@
   thead th { background: #eceef1; cursor: pointer; text-align: left; padding: 6px 8px; font-size: 12px; border-bottom: 2px solid #ccc; user-select: none; white-space: nowrap; overflow: visible; }
   td { padding: 8px 8px; font-size: 14px; border-bottom: 1px solid #eee; vertical-align: top; word-wrap: normal; overflow-wrap: break-word; box-sizing: border-box; }
   thead th { box-sizing: border-box; }
-  tbody td:nth-child(4), tbody td:nth-child(8), tbody td:nth-child(9) { padding-left: 4px; padding-right: 4px; }
+  tbody td:nth-child(4), tbody td:nth-child(7), tbody td:nth-child(8), tbody td:nth-child(9) { padding-left: 4px; padding-right: 4px; }
   tr.movie:hover { background: #f0f6ff; }
   tr.group-row { background: #f7f8fa; cursor: pointer; }
   tr.group-row:hover { background: #eef1f5; }
@@ -40,6 +40,7 @@
   .title-link { color: #0645ad; }
   .tt { font-family: monospace; color: #0645ad; white-space: nowrap; }
   .ext { font-size: 11px; margin-left: 1px; }
+  .lbl-short { display: none; }
   a { color: #0645ad; text-decoration: none; }
   a:hover { text-decoration: underline; }
   .plot { color: #444; }
@@ -53,6 +54,8 @@
   .file { font-family: monospace; font-size: 12px; color: #555; overflow-wrap: anywhere; }
   @media (max-width: 720px) {
     body { font-size: 13px; }
+    .lbl-full { display: none; }
+    .lbl-short { display: inline; }
     td, thead th { font-size: 12px; padding: 6px 6px; }
     .plot { font-size: 13px; }
     .type { font-size: 11px; padding: 1px 5px; }
@@ -112,11 +115,11 @@
       <th data-k="year">Year</th>
       <th data-k="runtime">Dur</th>
       <th data-k="tt">IMDb</th>
-      <th data-k="genre">Genre</th>
+      <th data-k="genre"><span class="lbl-full">Genre</span><span class="lbl-short">G</span></th>
       <th data-k="actors">Actors</th>
-      <th data-k="rating">Rank</th>
-      <th data-k="type">Type</th>
-      <th data-k="location">Loc</th>
+      <th data-k="rating"><span class="lbl-full">Rank</span><span class="lbl-short">★</span></th>
+      <th data-k="type"><span class="lbl-full">Type</span><span class="lbl-short">T</span></th>
+      <th data-k="location"><span class="lbl-full">Loc</span><span class="lbl-short">L</span></th>
       <th data-k="plot">Plot</th>
     </tr>
   </thead>
