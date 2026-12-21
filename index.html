@@ -18,10 +18,10 @@
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { width: 100%; border-collapse: collapse; background: #fff; table-layout: fixed; min-width: 720px; }
   /* column widths: Title, Year, Dur, IMDb, Genre, Actors, Rank, Type, Loc, Plot */
-  thead th:nth-child(1), tbody td:nth-child(1) { width: 12%; }   /* Title */
+  thead th:nth-child(1), tbody td:nth-child(1) { width: 11%; }   /* Title */
   thead th:nth-child(2), tbody td:nth-child(2) { width: 4%; white-space: nowrap; }    /* Year */
   thead th:nth-child(3), tbody td:nth-child(3) { width: 4%; white-space: nowrap; }    /* Duration */
-  thead th:nth-child(4), tbody td:nth-child(4) { width: 8%; white-space: nowrap; }    /* IMDb */
+  thead th:nth-child(4), tbody td:nth-child(4) { width: 9%; white-space: nowrap; }    /* IMDb */
   thead th:nth-child(5), tbody td:nth-child(5) { width: 5%; }    /* Genre */
   thead th:nth-child(6), tbody td:nth-child(6) { width: 7%; }    /* Actors */
   thead th:nth-child(7), tbody td:nth-child(7) { width: 3%; white-space: nowrap; }    /* Rank */
@@ -38,11 +38,12 @@
   tr.sub { background: #fbfcfe; }
   .arrow { display: inline-block; width: 14px; color: #667; }
   .title-link { color: #0645ad; }
-  .tt { font-family: monospace; color: #555; white-space: nowrap; }
+  .tt { font-family: monospace; color: #0645ad; white-space: nowrap; }
+  .ext { font-size: 11px; margin-left: 1px; }
   a { color: #0645ad; text-decoration: none; }
   a:hover { text-decoration: underline; }
   .plot { color: #444; }
-  .plot-link { font-size: 11px; white-space: nowrap; color: #888; }
+  .plot-link { font-size: 13px; white-space: nowrap; color: #0645ad; }
   .plot img.poster { float: left; width: 136px; max-height: 204px; object-fit: cover; border-radius: 4px; margin: 0 14px 8px 0; }
   .type { font-size: 12px; padding: 2px 6px; border-radius: 10px; background: #e3e8f0; color: #333; white-space: nowrap; }
   .type.series { background: #e6f4ea; color: #1a7f37; }
@@ -149,7 +150,7 @@ let sortCols = [{key:'title', dir:1}];
 function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function se(v) { return (v == null ? '' : String(v)).toLowerCase(); }
 function locAbbr(loc) { const l = String(loc || ''); const d = l.match(/(DVD|Movies)[_ ]?(\d)/i); return d ? d[1].toUpperCase()[0] + d[2] : l; }
-function ttLink(tt) { return (tt && String(tt).startsWith('tt')) ? `<a class="tt" target="_blank" href="https://www.imdb.com/title/${tt}/">${tt}</a>` : ''; }
+function ttLink(tt) { return (tt && String(tt).startsWith('tt')) ? `<a class="tt" target="_blank" href="https://www.imdb.com/title/${tt}/">${tt}<span class="ext">↗</span></a>` : ''; }
 function posterCell(u) { return u ? `<img class="poster" src="${esc(u)}" width="136" loading="lazy" onerror="this.style.display='none'">` : ''; }
 
 function fileRow(fn) {
